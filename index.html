@@ -3,115 +3,110 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- displays site properly based on user's device -->
-
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="32x32"
-      href="./img/favicon-32x32.png"
-    />
+    <meta name="description" content="Explore the latest technology news, from the future of the web to new developments in gaming." />
+    <link rel="icon" type="image/png" sizes="32x32" href="./img/favicon-32x32.png" />
     <link rel="stylesheet" href="style.css" />
     <title>Frontend Mentor | News homepage</title>
-
     <script src="./script.js" defer></script>
   </head>
-  <body class="">
-    <main class="container">
-      <header class="navbar">
-        <div class="logo"><img src="./img/logo.svg" alt="logo" /></div>
-        <img src="./img/icon-menu.svg" alt="open menu" class="open" />
-        <nav class="nav-links" aria-label="links">
-          <img src="./img/icon-menu-close.svg" alt="close menu" class="close" />
-          <ul>
-            <li><a href="#">Home</a></li>
-            <li><a href="#">New</a></li>
-            <li><a href="#">Popular</a></li>
-            <li><a href="#">Trending</a></li>
-            <li><a href="#">Categories</a></li>
-          </ul>
-        </nav>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <div class="page-shell">
+      <header class="navbar" id="top" tabindex="-1">
+        <a class="logo" href="#top" aria-label="W. — Home">
+          <img src="./img/logo.svg" alt="" width="65" height="40" />
+        </a>
+        <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="navigation-panel" aria-expanded="false" aria-haspopup="dialog" hidden>
+          <img src="./img/icon-menu.svg" alt="" width="40" height="17" />
+        </button>
+        <div class="menu-backdrop" aria-hidden="true" hidden></div>
+        <div class="nav-panel" id="navigation-panel">
+          <button class="menu-close" type="button" aria-label="Close navigation menu" hidden>
+            <img src="./img/icon-menu-close.svg" alt="" width="32" height="31" />
+          </button>
+          <nav class="nav-links" aria-label="Main navigation">
+            <ul>
+              <li><a href="#top">Home</a></li>
+              <li><a href="#new">New</a></li>
+              <li><a href="#popular">Popular</a></li>
+              <li><a href="#" data-placeholder>Trending</a></li>
+              <li><a href="#" data-placeholder>Categories</a></li>
+            </ul>
+          </nav>
+        </div>
       </header>
 
-      <div class="hero-section">
-        <div class="hero-image">
-          <img src="./img/image-web-3-desktop.jpg" alt="Abstract shapes" />
-        </div>
-        <div class="flex-con">
-          <h1 class="hero-title">The Bright Future of Web 3.0?</h1>
-
-          <div class="hero-description">
-            <p>
-              We dive into the next evolution of the web that claims to put the
-              power of the platforms back into the hands of the people. But is
-              it really fulfilling its promise?
-            </p>
-            <button class="read-more" type="button">READ MORE</button>
-          </div>
-        </div>
-      </div>
-
-      <aside class="sidebar">
-        <h2>New</h2>
-        <div class="article-snippet">
-          <h3>Hydrogen VS Electric Cars</h3>
-          <p>Will hydrogen-fueled cars ever catch up to EVs?</p>
-        </div>
-        <div class="article-snippet">
-          <h3>The Downsides of AI Artistry</h3>
-          <p>
-            What are the possible adverse effects of on-demand AI image
-            generation?
-          </p>
-        </div>
-        <div class="article-snippet">
-          <h3>Is VC Funding Drying Up?</h3>
-          <p>
-            Private funding by VC firms is down 50% YOY. We take a look at what
-            that means.
-          </p>
-        </div>
-      </aside>
-
-      <footer>
-        <div class="featured-list">
-          <div class="item">
-            <img src="./img/image-retro-pcs.jpg" alt="Retro PC" />
-            <div class="content">
-              <span class="number">01</span>
-              <h4>Reviving Retro PCs</h4>
-              <p>What happens when old PCs are given modern upgrades?</p>
+      <main class="content-grid" id="main-content" tabindex="-1">
+        <article class="hero-section" aria-labelledby="hero-title">
+          <picture class="hero-image">
+            <source media="(max-width: 47.99rem)" srcset="./img/image-web-3-mobile.jpg" width="686" height="600" />
+            <img src="./img/image-web-3-desktop.jpg" alt="" width="1460" height="600" />
+          </picture>
+          <div class="hero-content">
+            <h1 class="hero-title" id="hero-title">The Bright Future of Web 3.0?</h1>
+            <div class="hero-description">
+              <p>
+                We dive into the next evolution of the web that claims to put the
+                power of the platforms back into the hands of the people. But is
+                it really fulfilling its promise?
+              </p>
+              <a class="read-more" href="#" data-placeholder aria-label="Read more about The Bright Future of Web 3.0?">Read more</a>
             </div>
           </div>
-          <div class="item">
-            <img src="./img/image-top-laptops.jpg" alt="Laptop" />
-            <div class="content">
-              <span class="number">02</span>
-              <h4>Top 10 Laptops of 2022</h4>
-              <p>Our best picks for various needs and budgets.</p>
-            </div>
-          </div>
-          <div class="item">
-            <img src="./img/image-gaming-growth.jpg" alt="Gaming" />
-            <div class="content">
-              <span class="number">03</span>
-              <h4>The Growth of Gaming</h4>
-              <p>How the pandemic has sparked fresh opportunities.</p>
-            </div>
-          </div>
-        </div>
-        <div class="attribution">
-          <span class="separator" aria-hidden="true"> • </span>
-          Coded by
-          <a
-            href="https://www.frontendmentor.io/profile/yehudahason"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            @Yehuda Hason
-          </a>
-        </div>
+        </article>
+
+        <section class="sidebar" id="new" aria-labelledby="new-title" tabindex="-1">
+          <h2 id="new-title">New</h2>
+          <article class="article-snippet">
+            <h3><a href="#" data-placeholder>Hydrogen VS Electric Cars</a></h3>
+            <p>Will hydrogen-fueled cars ever catch up to EVs?</p>
+          </article>
+          <article class="article-snippet">
+            <h3><a href="#" data-placeholder>The Downsides of AI Artistry</a></h3>
+            <p>What are the possible adverse effects of on-demand AI image generation?</p>
+          </article>
+          <article class="article-snippet">
+            <h3><a href="#" data-placeholder>Is VC Funding Drying Up?</a></h3>
+            <p>Private funding by VC firms is down 50% YOY. We take a look at what that means.</p>
+          </article>
+        </section>
+
+        <section class="featured" id="popular" aria-labelledby="popular-title" tabindex="-1">
+          <h2 class="visually-hidden" id="popular-title">Popular stories</h2>
+          <ol class="featured-list" role="list">
+            <li class="item">
+              <img src="./img/image-retro-pcs.jpg" alt="" width="100" height="127" />
+              <div class="content">
+                <span class="number" aria-hidden="true">01</span>
+                <h3><a href="#" data-placeholder>Reviving Retro PCs</a></h3>
+                <p>What happens when old PCs are given modern upgrades?</p>
+              </div>
+            </li>
+            <li class="item">
+              <img src="./img/image-top-laptops.jpg" alt="" width="100" height="127" />
+              <div class="content">
+                <span class="number" aria-hidden="true">02</span>
+                <h3><a href="#" data-placeholder>Top 10 Laptops of 2022</a></h3>
+                <p>Our best picks for various needs and budgets.</p>
+              </div>
+            </li>
+            <li class="item">
+              <img src="./img/image-gaming-growth.jpg" alt="" width="100" height="127" />
+              <div class="content">
+                <span class="number" aria-hidden="true">03</span>
+                <h3><a href="#" data-placeholder>The Growth of Gaming</a></h3>
+                <p>How the pandemic has sparked fresh opportunities.</p>
+              </div>
+            </li>
+          </ol>
+        </section>
+      </main>
+
+      <footer class="attribution">
+        Coded by
+        <a href="https://www.frontendmentor.io/profile/yehudahason">@Yehuda Hason</a>
       </footer>
-    </main>
+    </div>
   </body>
 </html>

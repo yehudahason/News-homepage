@@ -1,410 +1,417 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Outfit:wght@100..900&display=swap");
+@font-face {
+  font-family: Inter;
+  src: url("./fonts/inter-variable.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
 
 :root {
   --primary-red: #f15e50;
+  --accessible-red: #bc382c;
   --dark-blue: #00001a;
   --grayish: #5d5f79;
+  --light-gray: #c5c6ce;
   --off-white: #fffdfa;
-  /* Font Family */
-  --font-inter: "Inter", "sans-serif";
   --gold: #e9aa52;
-
-  /* Weights */
-  --fw-400: 400;
-  --fw-700: 700;
-  --fw-800: 800;
-
-  /* Preset Shorthands: size/line-height family */
-  --preset-1: var(--fw-800) 56px/56px var(--font-inter);
-  --preset-2: var(--fw-800) 40px/40px var(--font-inter);
-  --preset-3: var(--fw-700) 32px/32px var(--font-inter);
-  --preset-4: var(--fw-800) 20px/24px var(--font-inter);
-  --preset-5: var(--fw-800) 18px/24px var(--font-inter);
-  --preset-6: var(--fw-400) 15px/26px var(--font-inter);
-  --preset-7: var(--fw-700) 14px/24px var(--font-inter);
-
-  /* Letter Spacing Tokens */
-  --ls-normal: 0px;
-  --ls-wide: 4.38px;
+  --content-width: 69.375rem;
+  --column-gap: 1.875rem;
 }
+
 * {
-  margin: 0;
-  padding: 0;
   box-sizing: border-box;
 }
-body {
-  font-family: var(--font-inter);
-  background-color: var(--off-white);
-  padding: 2rem;
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  font-family: Inter, Arial, sans-serif;
+  color: var(--dark-blue);
+  background: var(--off-white);
+}
+
+body, h1, h2, h3, p, ul, ol {
   margin: 0;
 }
+
+body {
+  font-size: .9375rem;
+  line-height: 1.625rem;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
 a {
+  color: inherit;
   text-decoration: none;
 }
 
-h3 {
-  font: var(--preset-4);
-  color: white;
-  letter-spacing: 0.1rem;
-  margin: 0px;
-}
-h4 {
-  font: var(--preset-5);
-  color: var(--dark-blue);
-}
-p {
-  font: var(--preset-6);
-  color: var(--grayish);
-}
-ul li a {
-  font: var(--preset-6);
-  color: var(--grayish);
-}
-.container {
-  max-width: 70rem;
-  margin: 0 auto;
-  display: grid;
-  /* 3 Column layout */
-  grid-template-columns: repeat(3, 1fr);
-  grid-template-rows: auto auto auto;
-  gap: 2rem;
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
 }
 
-/* Navbar spans all 3 columns */
+a:focus-visible, button:focus-visible {
+  outline: 3px solid var(--dark-blue);
+  outline-offset: 4px;
+}
+
+.sidebar a:focus-visible {
+  outline-color: var(--gold);
+}
+
+.visually-hidden, .skip-link:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  inset: .75rem auto auto .75rem;
+  z-index: 20;
+  padding: .75rem 1rem;
+  background: var(--dark-blue);
+  color: var(--off-white);
+}
+
+.skip-link:focus-visible {
+  outline-color: var(--accessible-red);
+}
+
+.page-shell {
+  width: min(calc(100% - 2rem), 45.625rem);
+  margin-inline: auto;
+  padding-block-start: 1.25rem;
+}
+
 .navbar {
-  grid-column: 1 / -1;
   display: flex;
-  justify-content: space-between;
+  flex-wrap: wrap;
   align-items: center;
-  padding: 1.25rem 0;
-  width: 100%;
+  justify-content: space-between;
+  min-height: 2.75rem;
+  margin-bottom: 1.5rem;
 }
-.nav-links img,
-.navbar .open {
-  display: none;
-  height: 2rem;
-  width: 2rem;
-  cursor: pointer;
+
+.logo {
+  flex-shrink: 0;
 }
-.navbar .logo {
-  font-size: 2.5rem;
-  font-weight: 800;
+
+.logo img {
+  width: 2.8125rem;
+  height: auto;
+  /* The source SVG has a 65 × 40 view size. */
 }
-.navbar ul {
+
+.nav-links ul {
   display: flex;
+  flex-wrap: wrap;
   list-style: none;
-  gap: 2rem;
+  padding: 0;
+  gap: 1rem;
   color: var(--grayish);
 }
 
-ul li a:hover {
-  color: var(--primary-red);
-  cursor: pointer;
-}
-.navbar .nav-links ul li a:hover {
-  color: var(--primary-red);
-  cursor: pointer;
+.nav-links a:hover, .nav-links a:focus-visible,
+.item a:hover, .item a:focus-visible {
+  color: var(--accessible-red);
 }
 
-.content h4:hover {
-  color: var(--primary-red);
-  cursor: pointer;
-}
-.article-snippet h3:hover {
-  color: var(--gold);
-  cursor: pointer;
-}
-
-/* Hero Section spans 2 columns */
-.hero-section {
-  grid-column: 1 / 3;
+.menu-toggle, .menu-close {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.5rem;
-  /* place-items: center; */
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex-shrink: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
 }
 
-.hero-image {
-  grid-column: 1 / -1;
+.menu-toggle {
+  justify-items: end;
 }
-.hero-image img {
+
+.content-grid {
+  display: grid;
+  gap: 4rem;
+}
+
+.hero-image, .hero-image img {
+  display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
+}
+
+.hero-content {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
 }
 
 .hero-title {
-  font: var(--preset-1);
-  color: var(--dark-blue);
-  margin: 0;
+  font-size: 2.5rem;
   font-weight: 800;
-  min-width: 18rem;
-  /* padding-right: 0.5rem; */
+  line-height: 1;
+  overflow-wrap: break-word;
 }
 
 .hero-description {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  align-items: flex-start;
   gap: 1.5rem;
 }
 
-.hero-description p {
+.hero-description p, .item p {
   color: var(--grayish);
-  line-height: 1.6;
-  /* margin-bottom: 20px; */
 }
 
-.flex-con {
-  grid-column: 1 / -1;
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 1rem;
-}
-.hero-title,
-.hero-description {
-  flex: 1;
-  height: 100%;
-}
 .read-more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: .75rem 1.9375rem;
   background: var(--primary-red);
   color: var(--dark-blue);
-  border: none;
-  padding: 1rem 2rem;
-  letter-spacing: var(--ls-wide);
-  font: var(--preset-7);
-  cursor: pointer;
-  width: max-content;
+  text-transform: uppercase;
+  font-size: .875rem;
+  font-weight: 700;
+  line-height: 1.5rem;
+  letter-spacing: .27375rem;
 }
-.read-more:hover {
-  background-color: var(--dark-blue);
-  color: white;
+
+.read-more:hover, .read-more:focus-visible {
+  background: var(--dark-blue);
+  color: var(--off-white);
 }
-/* Sidebar spans 1 column */
+
 .sidebar {
-  grid-column: 3 / 4;
-  background-color: var(--dark-blue);
-  color: white;
-  padding: 2rem 1.5rem;
+  background: var(--dark-blue);
+  color: var(--off-white);
+  padding: 1.5rem 1.3125rem;
 }
 
 .sidebar h2 {
-  font: var(--preset-3);
-  color: var(--gold);
   font-size: 2rem;
-  margin-top: 0;
-}
-.article-snippet {
-  border-bottom: 1px solid var(--grayish);
-  padding: 1.25rem 0;
-  margin-bottom: 1px;
-}
-.article-snippet:last-child {
-  border-bottom: none;
-}
-.article-snippet h3 {
-  font-size: 1.2rem;
-  margin-bottom: 0.6rem;
-  cursor: pointer;
-}
-.article-snippet p {
-  color: #c5c6ce;
-  font-size: 0.9rem;
+  line-height: 1;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 2rem;
 }
 
-/* Footer items use the 3 column grid */
-.featured-list {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2rem;
-  margin-top: 2.5rem;
+.article-snippet + .article-snippet {
+  margin-top: 1.875rem;
+  padding-top: 1.9375rem;
+  border-top: 1px solid var(--grayish);
 }
-footer {
-  grid-column: 1 / -1;
-  display: flex;
-  flex-direction: column;
+
+.article-snippet h3 {
+  font-size: 1.25rem;
+  line-height: 1.5rem;
+  font-weight: 800;
+  margin-bottom: .5rem;
+}
+
+.article-snippet a:hover, .article-snippet a:focus-visible {
+  color: var(--gold);
+}
+
+.article-snippet p {
+  color: var(--light-gray);
+}
+
+.featured-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
   gap: 2rem;
-  margin-top: 2.5rem;
 }
 
 .item {
-  display: flex;
+  display: grid;
+  grid-template-columns: 6.25rem minmax(0, 1fr);
   gap: 1.5rem;
-  max-width: 20rem;
+  align-items: start;
 }
-.item .number {
-  font: var(--preset-3);
-  color: var(--primary-red);
-  display: block;
-}
-.item h4 {
-  margin: 0.6rem 0;
-  font-size: 1.1rem;
-}
-.item p {
-  color: var(--grayish);
-  font-size: 0.9rem;
-  margin: 0;
-}
+
 .item img {
-  width: 100px;
-  height: 120px;
-  object-fit: cover;
+  width: 100%;
+  height: auto;
 }
+
+.item .number {
+  display: block;
+  color: var(--primary-red);
+  font-size: 2rem;
+  line-height: 2rem;
+  font-weight: 700;
+  margin-bottom: .75rem;
+}
+
+.item h3 {
+  font-size: 1.125rem;
+  line-height: 1.5rem;
+  font-weight: 800;
+  margin-bottom: .5rem;
+}
+
 .attribution {
-  font: var(--preset-7);
-  bottom: 1px;
-  font-size: 0.9rem;
+  margin-top: 5rem;
+  padding-bottom: 1.5rem;
   text-align: center;
-  padding: 1rem;
+  color: var(--grayish);
+  font-size: .875rem;
+}
 
-  color: rgb(209, 154, 82);
-}
-.close:hover,
-.open:hover {
-  cursor: pointer;
-}
-/* Links */
 .attribution a {
-  margin: 0 0.25rem;
-  text-decoration: none;
-  font-weight: 600;
-  color: rgb(210, 93, 50);
-  transition:
-    color 0.2s ease,
-    opacity 0.2s ease;
+  color: var(--accessible-red);
+  text-decoration: underline;
+  text-underline-offset: .15em;
+  font-weight: 700;
 }
 
-.attribution a:hover {
-  opacity: 0.5;
-}
-
-/* Separator dot */
-.separator {
-  margin: 0 0.5rem;
-  opacity: 0.6;
-}
-@media (max-width: 66rem) {
-  .featured-list {
-    display: flex;
-    flex-wrap: wrap;
+@media (width < 62rem) {
+  /* Without JavaScript the links remain visible and usable. */
+  .nav-panel:not(.drawer) {
+    flex-basis: 100%;
   }
-}
 
-@media (max-width: 48rem) {
-  body.active::before {
-    content: "";
+  .nav-panel.drawer {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.5);
-    z-index: 9; /* Sits cleanly behind the menu drawer */
+    z-index: 11;
+    inset: 0 0 0 auto;
+    width: min(16rem, 85%);
+    padding: 9rem 1.5rem 1.5rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--off-white);
   }
 
-  .container {
-    display: flex;
+  .drawer .nav-links ul {
     flex-direction: column;
-    gap: 2rem;
-    justify-content: center;
-    align-items: center;
+    align-items: flex-start;
+    gap: 1.375rem;
+    color: var(--dark-blue);
+    font-size: 1.125rem;
+    line-height: 1.625rem;
+  }
+
+  .menu-close {
+    position: absolute;
+    top: 1.25rem;
+    right: .875rem;
+  }
+
+  .menu-backdrop {
+    position: fixed;
+    z-index: 10;
+    inset: 0;
+    background: rgb(0 0 26 / 50%);
+  }
+
+  body.menu-open {
+    overflow: hidden;
+  }
+}
+
+@media (min-width: 62rem) {
+  .page-shell {
+    width: min(calc(100% - 4rem), var(--content-width));
+    padding-block-start: 5.5rem;
   }
 
   .navbar {
-    position: relative;
+    margin-bottom: 3.5rem;
+    min-height: 2.5rem;
   }
 
-  /* 1. Define the drawer in its baseline state (hidden off-screen) */
-  .nav-links {
-    position: fixed;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    width: 45%;
-    height: 100%;
-    background-color: white;
-    z-index: 10;
-    /* Handles smooth animation both opening and closing */
-    transition: transform 0.3s linear;
-
-    transform: translateX(100%);
-    visibility: hidden;
+  .logo img {
+    width: 4.0625rem;
   }
 
-  /* 2. Slide it to 0 when active */
-  .navbar.active .nav-links {
-    transform: translateX(0);
-    visibility: visible;
-  }
-
-  /* 3. Layout the list elements inside the drawer permanently */
   .nav-links ul {
-    margin-top: 6rem;
+    gap: 2.5rem;
+  }
+
+  .content-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4.5rem var(--column-gap);
+  }
+
+  .hero-section {
+    grid-column: span 2;
     display: flex;
     flex-direction: column;
-    justify-content: start;
-    align-items: start;
-    gap: 2rem;
-    padding: 2rem;
-    width: 100%;
   }
 
-  .navbar ul li a {
-    color: var(--dark-blue);
-    font: var(--preset-5);
+  .hero-content {
+    flex: 1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--column-gap);
+    margin-top: 2rem;
   }
 
-  /* 4. Display trigger icons properly */
-  .navbar .open {
-    display: block;
-    position: absolute;
-    right: 0;
+  .hero-title {
+    font-size: clamp(2.5rem, 3.9vw, 3.5rem);
   }
 
-  .nav-links .close {
-    display: block;
-    position: absolute;
-    top: 1.5rem;
-    right: 2rem; /* Aligned beautifully inside the drawer layout */
+  .hero-description {
+    justify-content: space-between;
+    gap: 1.75rem;
   }
 
-  /* Responsive layout tweaks for the rest of the page */
-  .featured-list {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
-    justify-content: center;
-    align-items: center;
-  }
-  .featured-list .item {
-    max-width: 1000px;
-    width: 100%;
-  }
-  .hero-image img {
-    content: url("./img/image-web-3-mobile.jpg");
-  }
   .sidebar {
-    width: 100%;
+    padding: 2rem 1.5rem;
   }
-  .flex-con {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 1.25rem;
+
+  .sidebar h2 {
+    font-size: 2.5rem;
+  }
+
+  .featured {
+    grid-column: 1 / -1;
+  }
+
+  .featured-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--column-gap);
+  }
+
+  .attribution {
+    margin-top: 8.125rem;
   }
 }
-@media (max-width: 33rem) {
-  .navbar.active .nav-links {
-    width: 75%;
+
+@media (forced-colors: active) {
+  a:focus-visible, button:focus-visible {
+    outline-color: Highlight;
   }
-  .navbar.active .nav-links .close {
-    right: 2rem;
+
+  .read-more, .menu-toggle, .menu-close {
+    border: 1px solid ButtonText;
+  }
+
+  .nav-panel.drawer {
+    border-inline-start: 1px solid CanvasText;
+  }
+
+  .logo img, .menu-toggle img, .menu-close img {
+    forced-color-adjust: none;
+    background-color: #fffdfa;
   }
 }
