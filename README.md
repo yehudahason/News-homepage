@@ -131,8 +131,7 @@ Automated tests do not replace manual accessibility testing. Use a keyboard and 
 
 ## Author
 
-- GitHub - [Yehuda Hason](https://github.com/yehudahason)
-- Frontend Mentor - [Yehuda Hason](https://www.frontendmentor.io/profile/yehudahason)
+Coded by [Yehuda Hason](https://github.com/yehudahason).
 
 ## Acknowledgments
 
